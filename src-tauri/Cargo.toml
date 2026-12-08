@@ -10,7 +10,7 @@ edition = "2024"
 rust-version = "1.99.0"
 publish = false
 license = "MIT OR Apache-2.0"
-description = "Zevrigo Node: aplikasi node dan penambang jaringan demo regtest (Tauri 2, sidecar zevrigo-node dan zevrigo-miner)"
+description = "Zevrigo Node Testnet: aplikasi node dan penambang jaringan testnet (Tauri 2, sidecar zevrigo-node dan zevrigo-miner)"
 
 [lib]
 name = "zevrigo_node_desktop_lib"

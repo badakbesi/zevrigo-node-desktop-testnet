@@ -5,7 +5,7 @@ export type Lang = 'id' | 'en';
 const id = {
   app: {
     nama: 'Zevrigo Node',
-    lencanaDemo: 'Jaringan demo (regtest)',
+    lencanaDemo: 'Jaringan testnet',
     spandukPeringatan:
       'Koin jaringan demo tidak bernilai. Jangan menukar atau membeli ZVRG demo.',
     tutupSpanduk: 'Tutup pemberitahuan',
@@ -44,7 +44,7 @@ const id = {
     folderData: 'Folder data',
     bukaFolder: 'Buka folder',
     bantuan:
-      'Node tersambung sendiri ke seed resmi demo-seed-p2p.zevrigo.online; RPC hanya di komputer ini.',
+      'Node tersambung sendiri ke seed resmi testnet; RPC hanya di komputer ini.',
     bantuanVps:
       'Node berjalan di VPS Anda (layanan demo-zevrigo-node) dan tetap menyala walau aplikasi ditutup.',
     konfirmasiHentikanJudul: 'Penambang sedang berjalan',
@@ -56,14 +56,14 @@ const id = {
   tambang: {
     judul: 'Menambang',
     labelAlamat: 'Alamat hadiah',
-    placeholderAlamat: 'Tempel alamat rzvrg1... dari Zevrigo Wallet',
+    placeholderAlamat: 'Tempel alamat tzvrg1... dari Zevrigo Wallet Testnet',
     tombolTempel: 'Tempel',
     gagalTempel: 'Tidak dapat membaca papan klip. Silakan tempel langsung dengan Ctrl+V.',
     statusAlamat: {
-      kosong: 'Masukkan alamat penerimaan Zevrigo regtest terlebih dahulu.',
-      format: 'Format alamat tidak sesuai. Gunakan alamat rzvrg1 huruf kecil dari Zevrigo Wallet.',
+      kosong: 'Masukkan alamat penerimaan Zevrigo testnet terlebih dahulu.',
+      format: 'Format alamat tidak sesuai. Gunakan alamat tzvrg1 huruf kecil dari Zevrigo Wallet Testnet.',
       jaringanLain:
-        'Alamat ini berasal dari jaringan lain (bukan jaringan demo rzvrg1).',
+        'Alamat ini berasal dari jaringan lain (bukan jaringan testnet tzvrg1).',
       sah: 'Alamat sah',
       memeriksa: 'Memeriksa alamat...',
     },
@@ -79,7 +79,7 @@ const id = {
     alasanNonaktif: {
       nodeDanAlamat: 'Nyalakan node hingga sinkron dan isi alamat hadiah yang sah.',
       nodeBelumSinkron: 'Tunggu hingga status node Sinkron sebelum mulai menambang.',
-      alamatBelumSah: 'Isi alamat hadiah jaringan demo (rzvrg1...) yang sah.',
+      alamatBelumSah: 'Isi alamat hadiah jaringan testnet (tzvrg1...) yang sah.',
     },
     labelStatus: 'Status penambang',
     status: {
@@ -294,7 +294,7 @@ export type Dict = typeof id;
 const en: Dict = {
   app: {
     nama: 'Zevrigo Node',
-    lencanaDemo: 'Demo network (regtest)',
+    lencanaDemo: 'Testnet network',
     spandukPeringatan:
       'Demo network coins have no value. Do not trade or buy demo ZVRG.',
     tutupSpanduk: 'Dismiss notice',
@@ -333,7 +333,7 @@ const en: Dict = {
     folderData: 'Data folder',
     bukaFolder: 'Open folder',
     bantuan:
-      'The node connects on its own to the official seed demo-seed-p2p.zevrigo.online; RPC is local to this computer only.',
+      'The node connects on its own to the official testnet seeds; RPC is local to this computer only.',
     bantuanVps:
       'The node runs on your VPS (the demo-zevrigo-node service) and keeps running even when the app is closed.',
     konfirmasiHentikanJudul: 'The miner is running',
@@ -345,14 +345,14 @@ const en: Dict = {
   tambang: {
     judul: 'Mining',
     labelAlamat: 'Reward address',
-    placeholderAlamat: 'Paste an rzvrg1... address from Zevrigo Wallet',
+    placeholderAlamat: 'Paste a tzvrg1... address from Zevrigo Wallet Testnet',
     tombolTempel: 'Paste',
     gagalTempel: 'Could not read the clipboard. Please paste directly with Ctrl+V.',
     statusAlamat: {
-      kosong: 'Enter a Zevrigo regtest receiving address first.',
-      format: 'Invalid address format. Use a lowercase rzvrg1 address from Zevrigo Wallet.',
+      kosong: 'Enter a Zevrigo testnet receiving address first.',
+      format: 'Invalid address format. Use a lowercase tzvrg1 address from Zevrigo Wallet Testnet.',
       jaringanLain:
-        'This address belongs to another network (not the rzvrg1 demo network).',
+        'This address belongs to another network (not the tzvrg1 testnet network).',
       sah: 'Valid address',
       memeriksa: 'Checking address...',
     },
@@ -368,7 +368,7 @@ const en: Dict = {
     alasanNonaktif: {
       nodeDanAlamat: 'Start the node until it is synced and enter a valid reward address.',
       nodeBelumSinkron: 'Wait until the node status is Synced before you start mining.',
-      alamatBelumSah: 'Enter a valid demo network reward address (rzvrg1...).',
+      alamatBelumSah: 'Enter a valid testnet reward address (tzvrg1...).',
     },
     labelStatus: 'Miner status',
     status: {

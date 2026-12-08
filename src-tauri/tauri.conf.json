@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Zevrigo Node",
+  "productName": "Zevrigo Node Testnet",
   "version": "0.1.0",
-  "identifier": "com.zevrigo.node",
+  "identifier": "com.zevrigo.node.testnet",
   "build": {
     "devUrl": "http://127.0.0.1:1420",
     "frontendDist": "../dist",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Zevrigo Node",
+        "title": "Zevrigo Node Testnet",
         "width": 960,
         "height": 680,
         "minWidth": 800,
@@ -34,7 +34,7 @@
     "licenseFile": "PRIVASI-DAN-LISENSI.txt",
     "homepage": "https://github.com/badakbesi/zevrigo-node-desktop",
     "copyright": "Pembuat Zevrigo, MIT OR Apache-2.0",
-    "shortDescription": "Zevrigo Node: node dan penambang jaringan demo regtest",
+    "shortDescription": "Zevrigo Node: node dan penambang jaringan testnet",
     "externalBin": [
       "binaries/zevrigo-node",
       "binaries/zevrigo-miner"

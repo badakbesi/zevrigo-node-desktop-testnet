@@ -318,7 +318,7 @@ export function KartuTambang() {
                       type="button"
                       onClick={() =>
                         void bukaTautan(
-                          `https://demo-explorer.zevrigo.online/block/?id=${blok.idBlok}`,
+                          `https://testnet-explorer.zevrigo.online/block/?id=${blok.idBlok}`,
                         )
                       }
                       className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300 font-medium whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 rounded"

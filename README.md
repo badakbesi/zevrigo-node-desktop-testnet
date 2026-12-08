@@ -1,39 +1,22 @@
-# zevrigo-node-desktop
+# Zevrigo Node Desktop — TESTNET
 
-Aplikasi Zevrigo Node — mode desktop (Windows, Linux): node dan penambang berjalan di komputer ini sendiri lewat
-sidecar `zevrigo-node` + `zevrigo-miner` (dijalankan oleh crate `mesin` di `../mesin`, repo ini sendiri). Dipisahkan
-dari program gabungan `zevrigo-regtest/app` 30 November 2026 (Q225, lihat `../ai_advisory_hub/RENCANA_PISAH_APP_VPS.md`).
+> **Tujuan jaringan `testnet`** — lihat [`ai_advisory_hub/TUJUAN_PEMISAHAN_JARINGAN.md`](../../ai_advisory_hub/TUJUAN_PEMISAHAN_JARINGAN.md).
 
-Pasangannya: `zevrigo-node-vps-remote` (repo sendiri) — mode kendali jarak jauh VPS lewat SSH, tanpa node/penambang
-lokal.
+**DIPISAH 1 Des 2026 malam** dari varian regtest. Kode `mesin/src/lib.rs` diubah nyata (bukan cuma dokumentasi):
+`Network::Regtest` → `Network::Testnet`, port RPC lokal `28801` → `18801`, argumen sidecar `--regtest` →
+`--testnet`, domain explorer `demo-explorer` → `testnet-explorer`. Diverifikasi terhadap port/konvensi penamaan
+di `zevrigo/apps/node/src/daemon/mod.rs` (`default_p2p_port`, `TESTNET_SEEDS`).
 
-## Bergantung pada
-- `../zevrigo/crates/{primitives,rpc,wallet-core}` (lewat path, dari crate `mesin` di repo ini) — folder `zevrigo`
-  harus berdampingan dengan repo ini (sama pola dengan `zevrigo-wallet`, `zevrigo-explorer`, dst).
-- Sidecar `zevrigo-node` dan `zevrigo-miner` (biner dari repo inti, ditaruh di `src-tauri/binaries/` oleh
-  workflow/skrip build — BELUM dipasang di sini, menyusul).
-- **TIDAK** bergantung pada `zevrigo-regtest`: crate `mesin` disalin MANDIRI TOTAL ke `./mesin` (keputusan pencipta
-  30 Nov 2026), Cargo.toml-nya tidak lagi memakai `.workspace = true` — versi dependensi ditulis eksplisit.
+| Hal | Nilai |
+|---|---|
+| Identifier | `com.zevrigo.node.testnet` |
+| Nama tampil | Zevrigo Node Testnet |
+| RPC lokal | `127.0.0.1:18801` |
+| Gerbang RPC publik | `testnet-gerbang-rpc.zevrigo.online` (route tunnel **belum dipasang**, lihat `zevrigo_lab/testnet/zevrigo-testnet/README.md`) |
+| Explorer | `testnet-explorer.zevrigo.online` (route tunnel **belum dipasang**) |
+| Status | Kode siap, **belum bisa dipakai sungguhan** sampai layanan publik testnet (explorer/gerbang-RPC) hidup |
 
-## Struktur
-- `src-tauri/`: `perintah.rs` (16 perintah IPC), `lib.rs` (satu-satunya mode, tanpa flag Cargo `vps` lagi).
-- `mesin/`: crate `zevrigo-node-mesin`, disalin dari `zevrigo-regtest/mesin`, mandiri (lihat `mesin/Cargo.toml`).
-- `src/`: `components/KartuNode.tsx`, `KartuTambang.tsx`, `KartuLog.tsx`, `Kepala.tsx` — kode SAMA dengan
-  `zevrigo-node-vps-remote` (disalin, bukan dibagi lewat modul bersama; duplikasi kecil, bukan masalah untuk dua
-  aplikasi independen). `lib/util.ts` (BARU): utilitas kecil (galat generik, tema, bahasa) diekstrak dari `lib/vps.ts`
-  program asal — repo ini tidak punya mode VPS sama sekali, jadi tidak membawa klien SSH yang tidak relevan.
-- `lib/i18n.ts` disalin APA ADANYA dari program asal (termasuk namespace `vps` yang tidak dipakai di sini) — sengaja
-  tidak dipecah, karena tidak ada biaya nyata (tree-shaken saat build) dan memecah 581 baris teks dua bahasa
-  berisiko salah tanpa manfaat.
+`tests.rs` disesuaikan penuh (alamat HRP `tzvrg`, port 18800/18801, assert URL testnet).
 
-## Keadaan (30 November 2026)
-- Struktur kode SUDAH ditulis (Quick): Cargo.toml (desktop + mesin), lib.rs, main.rs, App.tsx, tauri.conf.json,
-  package.json, semua file bersama disalin dari `zevrigo-regtest/app`.
-- **BELUM dijalankan/diverifikasi**: `npm install`, `cargo check`/`cargo build`, `npm run check` — Cargo.lock dan
-  package-lock.json SENGAJA tidak disalin (set dependensi berubah, mesin tidak lagi lewat workspace), perlu dibuat
-  ulang oleh pencipta.
-- **BELUM dipasang**: sidecar binaries (`src-tauri/binaries/zevrigo-node`, `zevrigo-miner`) — perlu dibangun dari
-  repo inti dan ditaruh manual, atau skrip/workflow CI diadaptasi dari pola `zevrigo-wallet`.
-- **BELUM di-push**: riwayat git mulai bersih (pola DEC-08), menunggu pencipta membuat repo GitHub
-  `badakbesi/zevrigo-node-desktop` (BELUM ada — berbeda dari zevrigo-node-vps-remote yang sudah dibuat pencipta)
-  lalu menjalankan `git init`/`add`/`commit`/`push`.
+Varian regtest: `zevrigo_lab/regtest/zevrigo-node-desktop-regtest/`. Varian mainnet (belum fungsional):
+`zevrigo_lab/mainet/zevrigo-node-desktop-mainet/`.

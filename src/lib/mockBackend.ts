@@ -33,7 +33,7 @@ export interface MockBackendKontrol extends Backend {
 export function createMockBackend(): MockBackendKontrol {
   const infoAplikasi: InfoAplikasi = {
     versi: '0.1.0',
-    versiNode: 'zevrigo-node 0.9.4-regtest',
+    versiNode: 'zevrigo-node 0.9.4-testnet',
   };
 
   let pengaturan: Pengaturan = {
@@ -47,7 +47,7 @@ export function createMockBackend(): MockBackendKontrol {
     tinggiLokal: null,
     tinggiJaringan: null,
     rekan: 0,
-    folderData: '/home/peserta/.zevrigo-regtest/regtest',
+    folderData: '/home/peserta/.zevrigo/testnet',
     pesanGalat: null,
     detailGalat: null,
   };
@@ -213,12 +213,12 @@ export function createMockBackend(): MockBackendKontrol {
       return { sah: false, alasan: 'kosong' };
     }
     const hurufKecil = alamat.toLowerCase();
-    if (hurufKecil.startsWith('tzvrg1') || hurufKecil.startsWith('zvrg1')) {
+    if (hurufKecil.startsWith('rzvrg1') || hurufKecil.startsWith('zvrg1')) {
       return { sah: false, alasan: 'jaringan-lain' };
     }
     if (
       alamat !== hurufKecil ||
-      !alamat.startsWith('rzvrg1') ||
+      !alamat.startsWith('tzvrg1') ||
       alamat.length !== PANJANG_ALAMAT_SAH ||
       !KARAKTER_BECH32.test(alamat.slice(6))
     ) {
@@ -255,7 +255,7 @@ export function createMockBackend(): MockBackendKontrol {
         pesanGalat: null,
         detailGalat: null,
       };
-      tambahLog('node', 'info', 'Menyalakan node Zevrigo (jaringan demo regtest)...');
+      tambahLog('node', 'info', 'Menyalakan node Zevrigo (jaringan testnet)...');
 
       const t1 = setTimeout(() => {
         node = {
@@ -265,7 +265,7 @@ export function createMockBackend(): MockBackendKontrol {
           tinggiLokal: 0,
           tinggiJaringan: TINGGI_JARINGAN_AWAL,
         };
-        tambahLog('node', 'info', 'Seed resmi bawaan dipakai: demo-seed-p2p.zevrigo.online');
+        tambahLog('node', 'info', 'Seed resmi bawaan testnet dipakai');
         tambahLog('node', 'info', 'Rekan terhubung (1 rekan)');
 
         const t2 = setTimeout(() => {
@@ -367,7 +367,7 @@ export function createMockBackend(): MockBackendKontrol {
 
       const cek = await validasiAlamat(alamat);
       if (!cek.sah) {
-        const pesan = 'Alamat hadiah tidak sah untuk jaringan demo.';
+        const pesan = 'Alamat hadiah tidak sah untuk jaringan testnet.';
         tambang = {
           ...tambang,
           pesanGalat: pesan,
@@ -468,7 +468,7 @@ export function createMockBackend(): MockBackendKontrol {
         rekan: 0,
         pesanGalat: 'Koneksi ke seed jaringan demo terputus.',
         detailGalat:
-          'ERR_P2P_SEED_UNREACHABLE: gagal tersambung ke demo-seed-p2p.zevrigo.online:18444 (waktu habis 15000 ms)',
+          'ERR_P2P_SEED_UNREACHABLE: gagal tersambung ke testnet-seed-p2p.zevrigo.online:443 (waktu habis 15000 ms)',
       };
       tambahLog('node', 'galat', 'Galat node: koneksi ke seed jaringan demo terputus.');
     },

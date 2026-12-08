@@ -81,7 +81,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => void bukaTautan('https://demo-explorer.zevrigo.online')}
+              onClick={() => void bukaTautan('https://testnet-explorer.zevrigo.online')}
               className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 rounded"
             >
               <span>{t.kaki.explorer}</span>

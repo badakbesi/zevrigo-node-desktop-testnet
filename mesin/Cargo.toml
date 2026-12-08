@@ -10,7 +10,7 @@ edition = "2024"
 rust-version = "1.99.0"
 publish = false
 license = "MIT OR Apache-2.0"
-description = "Mesin Zevrigo Node: node dan penambang jaringan demo regtest sebagai proses anak (DEC-44, DEC-45)"
+description = "Mesin Zevrigo Node Testnet: node dan penambang jaringan testnet sebagai proses anak (DEC-44, DEC-45)"
 
 [dependencies]
 serde = { version = "1.0.229", default-features = false, features = ["std", "derive"] }

@@ -2,6 +2,8 @@ node_modules/
 dist/
 coverage/
 src-tauri/target/
+# Hasil build crate mesin (8 Des 2026: sempat ter-commit, 938 berkas, dikeluarkan dari git).
+mesin/target/
 src-tauri/gen/
 # Sidecar zevrigo-node dan zevrigo-miner (dibangun dari repo inti; workflow dan skrip menaruhnya di sini).
 src-tauri/binaries/

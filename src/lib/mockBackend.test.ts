@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMockBackend } from './mockBackend';
 
+/** Alamat testnet sungguhan dari spesifikasi-format-v0.1.md Bagian 8 (vektor uji BIP340 #0, jenis 0). */
 const ALAMAT_SAH =
-  'rzvrg1qjdyrjv4zg5ykef5f7ww7vpysezk543yj6w50tmnwkmutjtjxcekqz5cp69';
+  'tzvrg1qlycg5qvjtrp3qjf5f7zl382j9x6nrjz9sdhenvyxq8c3808qxmusgxrxjr';
 
 describe('mockBackend', () => {
   beforeEach(() => {
@@ -56,11 +57,11 @@ describe('mockBackend', () => {
   it('memvalidasi alamat secara tepat', async () => {
     const api = createMockBackend();
     expect(await api.periksaAlamat('')).toEqual({ sah: false, alasan: 'kosong' });
-    expect(await api.periksaAlamat('tzvrg1abc')).toEqual({
+    expect(await api.periksaAlamat('rzvrg1abc')).toEqual({
       sah: false,
       alasan: 'jaringan-lain',
     });
-    expect(await api.periksaAlamat('rzvrg1qqqqq')).toEqual({
+    expect(await api.periksaAlamat('tzvrg1qqqqq')).toEqual({
       sah: false,
       alasan: 'format',
     });
