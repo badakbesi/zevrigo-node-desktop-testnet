@@ -86,7 +86,7 @@ fn only_official_links_open() {
         "https://zevrigo.online/unduh/",
         "https://testnet-explorer.zevrigo.online",
         "https://testnet-explorer.zevrigo.online/block/?id=2001",
-        "https://github.com/badakbesi/zevrigo-regtest/issues",
+        "https://github.com/badakbesi/zevrigo-node-desktop-testnet/issues",
     ] {
         assert!(tautan_resmi(url), "{url}");
     }
@@ -94,9 +94,10 @@ fn only_official_links_open() {
         "http://zevrigo.online/",
         "https://zevrigo.online.contoh.test/",
         "https://testnet-explorer.zevrigo.online.contoh.test/",
-        // Sejak pemisahan 1 Des 2026: domain regtest BUKAN lagi tautan resmi di varian testnet ini.
+        // Domain dan repo issues regtest BUKAN tautan resmi di varian testnet ini.
         "https://demo-explorer.zevrigo.online/",
-        "https://github.com/badakbesi/zevrigo-regtest/issues/../../lain",
+        "https://github.com/badakbesi/zevrigo-regtest/issues",
+        "https://github.com/badakbesi/zevrigo-node-desktop-testnet/issues/../../lain",
         "file:///etc/passwd",
         "",
     ] {
@@ -149,11 +150,11 @@ fn node_status_follows_observations() {
 
 #[test]
 fn node_arguments_and_public_mode() {
-    let folder = PathBuf::from("/var/lib/demo-zevrigo");
+    let folder = PathBuf::from("/var/lib/zevrigo-testnet");
     let dasar = [
         "--testnet",
         "--datadir",
-        "/var/lib/demo-zevrigo",
+        "/var/lib/zevrigo-testnet",
         "--seed-resmi",
     ];
     let teks = |a: Vec<std::ffi::OsString>| -> Vec<String> {

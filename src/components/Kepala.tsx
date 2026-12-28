@@ -15,7 +15,7 @@ function ikonTema(tema: Tema) {
   return <Monitor className="w-4 h-4" aria-hidden="true" />;
 }
 
-/** `aksi`: tombol tambahan di kanan sebelum tombol tema (mode VPS: Kunci). */
+/** `aksi`: tombol tambahan di kanan sebelum tombol tema. */
 export function Kepala({ aksi = null }: { aksi?: ReactNode } = {}) {
   const info = useAppStore((s) => s.info);
   const bahasa = useAppStore((s) => s.bahasa);
@@ -46,7 +46,7 @@ export function Kepala({ aksi = null }: { aksi?: ReactNode } = {}) {
           <h1 className="text-base sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap">
             {t.app.nama}
           </h1>
-          <Badge tone="amber">{t.app.lencanaDemo}</Badge>
+          <Badge tone="rose">{t.app.lencanaJaringan}</Badge>
           <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
             v{info.versi}
           </span>
@@ -80,14 +80,14 @@ export function Kepala({ aksi = null }: { aksi?: ReactNode } = {}) {
       {!spandukDitutup && (
         <div
           role="region"
-          aria-label={t.app.lencanaDemo}
-          className="bg-amber-50 dark:bg-amber-950/40 border-t border-amber-200 dark:border-amber-900/60"
+          aria-label={t.app.lencanaJaringan}
+          className="bg-rose-500/15 border-t border-rose-500/40 text-rose-800 dark:text-rose-300"
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs text-amber-900 dark:text-amber-200 min-w-0">
+            <div className="flex items-center gap-2 text-xs min-w-0">
               <AlertTriangle
                 aria-hidden="true"
-                className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0"
+                className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0"
               />
               <p className="leading-snug">{t.app.spandukPeringatan}</p>
             </div>
@@ -95,7 +95,7 @@ export function Kepala({ aksi = null }: { aksi?: ReactNode } = {}) {
               type="button"
               onClick={tutupSpanduk}
               aria-label={t.app.tutupSpanduk}
-              className="p-1 rounded-md text-amber-700 hover:text-amber-950 hover:bg-amber-200/60 dark:text-amber-300 dark:hover:text-amber-100 dark:hover:bg-amber-900/60 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+              className="p-1 rounded-md text-rose-700 hover:text-rose-950 hover:bg-rose-200/60 dark:text-rose-300 dark:hover:text-rose-100 dark:hover:bg-rose-900/60 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>

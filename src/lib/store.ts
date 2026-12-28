@@ -7,22 +7,20 @@ import {
   type InfoAplikasi,
   type KeadaanNode,
   type KeadaanTambang,
-  type ModeAplikasi,
   type Pengaturan,
   type Tema,
 } from './backend';
 import type { Lang } from './i18n';
 // Catatan pemisahan 30 Nov 2026 (Q225): program asal mengimpor ini dari './vps' (klien SSH mode VPS). Repo ini
 // tidak punya mode VPS; utilitas generiknya dipindah ke './util' (lihat berkas itu untuk rinciannya).
-import { bahasaLokal, keGalat, simpanBahasaLokal, simpanTemaLokal } from './util';
+import { bahasaLokal, keGalat, simpanBahasaLokal } from './util';
 
 const MAKS_BARIS_LOG = 500;
 
 export type SaringLog = 'semua' | 'node' | 'penambang';
 
 interface AppState {
-  mode: ModeAplikasi;
-  /** Pesan bila backend tidak menjawab (mode VPS: VPS tidak tersambung); `null` bila normal. */
+  /** Pesan bila backend tidak menjawab; `null` bila normal. */
   galatSambung: string | null;
   info: InfoAplikasi;
   pengaturanDimuat: boolean;
@@ -40,7 +38,6 @@ interface AppState {
   waktuLogTerakhir: number | null;
   saringLog: SaringLog;
 
-  aturMode: (mode: ModeAplikasi) => void;
   inisialisasi: (intervalMs?: number) => Promise<() => void>;
   segarkanKeadaan: () => Promise<void>;
   tutupSpanduk: () => void;
@@ -75,7 +72,6 @@ export function terapkanTemaDokumen(tema: Tema): void {
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
-  mode: 'desktop',
   galatSambung: null,
   info: { versi: '0.1.0', versiNode: '' },
   pengaturanDimuat: false,
@@ -114,12 +110,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   waktuLogTerakhir: null,
   saringLog: 'semua',
 
-  aturMode(mode: ModeAplikasi): void {
-    set({ mode });
-  },
-
   async inisialisasi(intervalMs = 1000): Promise<() => void> {
-    // Mode VPS: VPS bisa belum terjangkau saat dibuka; pengaturan dicoba lagi pada setiap putaran sampai berhasil.
+    // Pengaturan dicoba lagi pada setiap putaran bila backend belum menjawab saat dibuka.
     const muatAwal = async (): Promise<void> => {
       try {
         const [info, pengaturan] = await Promise.all([
@@ -257,9 +249,6 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   async ubahTema(tema: Tema): Promise<void> {
     terapkanTemaDokumen(tema);
-    if (get().mode === 'vps') {
-      simpanTemaLokal(tema);
-    }
     const baru: Pengaturan = { ...get().pengaturan, tema };
     set({ pengaturan: baru });
     if (get().pengaturanDimuat) {

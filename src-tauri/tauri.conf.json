@@ -32,9 +32,9 @@
     "publisher": "Zevrigo",
     "license": "MIT OR Apache-2.0",
     "licenseFile": "PRIVASI-DAN-LISENSI.txt",
-    "homepage": "https://github.com/badakbesi/zevrigo-node-desktop",
+    "homepage": "https://github.com/badakbesi/zevrigo-node-desktop-testnet",
     "copyright": "Pembuat Zevrigo, MIT OR Apache-2.0",
-    "shortDescription": "Zevrigo Node: node dan penambang jaringan testnet",
+    "shortDescription": "Zevrigo Node Testnet: node dan penambang jaringan testnet",
     "externalBin": [
       "binaries/zevrigo-node",
       "binaries/zevrigo-miner"

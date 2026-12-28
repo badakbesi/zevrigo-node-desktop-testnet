@@ -2,9 +2,10 @@
 //! node dan penambang berjalan di komputer ini sendiri. Antarmuka React (`../src`) memanggil perintah IPC di
 //! `perintah`. Node dan penambang adalah program `zevrigo-node` dan `zevrigo-miner` dari repo inti, dibawa sebagai
 //! sidecar (Tauri `externalBin`) dan dijalankan sebagai proses anak oleh `mesin` (crate `zevrigo-node-mesin`, di
-//! folder `../mesin` repo ini — disalin mandiri 30 Nov 2026, bukan lagi path ke zevrigo-regtest). Folder data sama
-//! dengan paket peserta (`~/.zevrigo`, `%USERPROFILE%\.zevrigo`, atau `ZVRG_DATA`). Aplikasi tidak membuat dan
-//! tidak menyimpan kunci rahasia wallet: hadiah tambang ke alamat Zevrigo Wallet yang ditempel pengguna.
+//! folder `../mesin` repo ini — disalin mandiri 30 Nov 2026, bukan lagi path ke zevrigo-regtest). Folder data
+//! (`~/.zevrigo`, `%USERPROFILE%\.zevrigo`, atau `ZVRG_DATA`) berisi subfolder per jaringan (`testnet/`).
+//! Aplikasi tidak membuat dan tidak menyimpan kunci rahasia wallet: hadiah tambang ke alamat Zevrigo Wallet Testnet
+//! yang ditempel pengguna.
 //!
 //! Berbeda dari program asal: mode desktop sekarang SATU-SATUNYA mode di repo ini (bukan lagi di belakang
 //! `#[cfg(not(feature = "vps"))]`) — lihat zevrigo-node-vps-remote (repo sendiri) untuk kendali jarak jauh VPS.

@@ -10,7 +10,7 @@ import { useAppStore } from './lib/store';
 import { TEKS } from './lib/i18n';
 
 /**
- * Aplikasi Zevrigo Node — mode desktop (dipisahkan dari program gabungan zevrigo-regtest/app 30 Nov 2026, Q225,
+ * Aplikasi Zevrigo Node Testnet — mode desktop (dipisahkan dari program gabungan zevrigo-regtest/app 30 Nov 2026, Q225,
  * RENCANA_PISAH_APP_VPS.md): satu-satunya mode di repo ini, node dan penambang berjalan di komputer ini sendiri
  * lewat crate `mesin` (sidecar zevrigo-node + zevrigo-miner). Lihat zevrigo-node-vps-remote untuk mode VPS.
  * Isi fungsinya disalin apa adanya dari `AppDesktop` di program asal — hanya nama dan ekspor yang berubah.

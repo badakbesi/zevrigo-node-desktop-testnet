@@ -133,29 +133,11 @@ export function diTauri(): boolean {
   return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 }
 
-/** `desktop`: node dan penambang di komputer ini. `vps` (Android, fitur Cargo `vps`): node di VPS pengguna (src/lib/vps.ts). */
-export type ModeAplikasi = 'desktop' | 'vps';
-
-/** Mode dari aplikasi (`mode_aplikasi`); di browser `?mode=vps` memakai tiruan mode VPS. */
-export async function deteksiMode(): Promise<ModeAplikasi> {
-  if (diTauri()) {
-    try {
-      return (await invoke<string>('mode_aplikasi')) === 'vps' ? 'vps' : 'desktop';
-    } catch {
-      return 'desktop';
-    }
-  }
-  if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('mode') === 'vps') {
-    return 'vps';
-  }
-  return 'desktop';
-}
-
 const mockInstansi: MockBackendKontrol | null = diTauri() ? null : createMockBackend();
 
 let aktif: Backend = mockInstansi ?? createTauriBackend();
 
-/** Mengganti backend aktif (mode VPS memasang `createVpsBackend`, src/lib/vps.ts). */
+/** Mengganti backend aktif (dipakai uji antarmuka). */
 export function aturBackend(baru: Backend): void {
   aktif = baru;
 }

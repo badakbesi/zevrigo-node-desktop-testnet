@@ -7,7 +7,7 @@
 //!
 //! - Node: proses anak `zevrigo-node --testnet --datadir <folder> --seed-resmi`; keluarannya masuk log, jumlah rekan dihitung
 //!   dari baris `rekan terhubung` / `rekan terputus`. Bila RPC 127.0.0.1:18801 sudah menjawab sebelum dinyalakan, node lain itu
-//!   dipakai apa adanya (seperti skrip awal paket peserta) dan tidak dimatikan.
+//!   dipakai apa adanya dan tidak dimatikan.
 //! - Pemantau: tinggi lokal dari RPC node setiap 2 detik, tinggi jaringan dari gerbang RPC publik setiap 15 detik (MOD-08).
 //! - Penambang: putaran `zevrigo-miner --payout <payload> --payout-kind <k> --blocks 1`, baris `blok diterima: tinggi N, ...,
 //!   id X` dicatat, lalu jeda 60, 120, atau 300 detik.
@@ -323,8 +323,7 @@ pub fn tautan_resmi(url: &str) -> bool {
         || url.starts_with("https://zevrigo.online/artikel/")
         || url == "https://testnet-explorer.zevrigo.online"
         || url.starts_with("https://testnet-explorer.zevrigo.online/")
-        // Repo issues tetap zevrigo-regtest (GitHub) sampai repo testnet terpisah resmi dikonfirmasi pencipta.
-        || url == "https://github.com/badakbesi/zevrigo-regtest/issues"
+        || url == "https://github.com/badakbesi/zevrigo-node-desktop-testnet/issues"
 }
 
 /// Status node dari pengamatan (lihat [`Mesin::keadaan_node`]). `sinkron` hanya bila tinggi jaringan sudah diketahui dan
@@ -450,7 +449,8 @@ pub struct Mesin {
     akan_tutup: AtomicBool,
 }
 
-/// Folder data bawaan, sama dengan paket peserta: `ZVRG_DATA`, atau `%USERPROFILE%\.zevrigo` (Windows) / `~/.zevrigo`.
+/// Folder data bawaan: `ZVRG_DATA`, atau `%USERPROFILE%\.zevrigo` (Windows) / `~/.zevrigo`;
+/// chain disimpan di subfolder `<jaringan>` oleh node inti.
 pub fn folder_data_bawaan() -> Option<PathBuf> {
     if let Some(dir) = std::env::var_os("ZVRG_DATA").filter(|d| !d.is_empty()) {
         return Some(PathBuf::from(dir));
@@ -810,7 +810,7 @@ impl Mesin {
                 .tolak_tambang("alamat hadiah bukan alamat jaringan testnet (tzvrg1...) yang sah");
         };
         if self.keadaan_node().status != "sinkron" {
-            return self.tolak_tambang("node belum sinkron dengan jaringan demo");
+            return self.tolak_tambang("node belum sinkron dengan jaringan testnet");
         }
         let id = self
             .putaran

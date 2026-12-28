@@ -1,4 +1,4 @@
-# Aplikasi Zevrigo Node — mode desktop (Windows dan Linux). Dipisahkan dari zevrigo-regtest/app 30 Nov 2026 (Q225,
+# Aplikasi Zevrigo Node Testnet — mode desktop (Windows dan Linux). Dipisahkan dari zevrigo-regtest/app 30 Nov 2026 (Q225,
 # RENCANA_PISAH_APP_VPS.md, keputusan pencipta): mode desktop sekarang SATU-SATUNYA mode di repo ini, tanpa fitur
 # Cargo opsional "vps" lagi. Lihat zevrigo-node-vps-remote (repo sendiri) untuk kendali jarak jauh VPS.
 # Crate `mesin` disalin MANDIRI TOTAL ke ../mesin (keputusan pencipta 30 Nov 2026): bukan lagi path ke

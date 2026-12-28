@@ -47,7 +47,7 @@ export function createMockBackend(): MockBackendKontrol {
     tinggiLokal: null,
     tinggiJaringan: null,
     rekan: 0,
-    folderData: '/home/peserta/.zevrigo/testnet',
+    folderData: '/home/pengguna/.zevrigo',
     pesanGalat: null,
     detailGalat: null,
   };
@@ -466,11 +466,11 @@ export function createMockBackend(): MockBackendKontrol {
         ...node,
         status: 'galat',
         rekan: 0,
-        pesanGalat: 'Koneksi ke seed jaringan demo terputus.',
+        pesanGalat: 'Koneksi ke seed jaringan testnet terputus.',
         detailGalat:
           'ERR_P2P_SEED_UNREACHABLE: gagal tersambung ke testnet-seed-p2p.zevrigo.online:443 (waktu habis 15000 ms)',
       };
-      tambahLog('node', 'galat', 'Galat node: koneksi ke seed jaringan demo terputus.');
+      tambahLog('node', 'galat', 'Galat node: koneksi ke seed jaringan testnet terputus.');
     },
 
     picuAkanTutup(): void {

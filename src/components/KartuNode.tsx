@@ -30,7 +30,6 @@ export function KartuNode() {
   const hentikanNode = useAppStore((s) => s.hentikanNode);
   const bukaFolderData = useAppStore((s) => s.bukaFolderData);
   const salinTeks = useAppStore((s) => s.salinTeks);
-  const modeVps = useAppStore((s) => s.mode === 'vps');
   const bahasa = useAppStore((s) => s.bahasa);
   const t = TEKS[bahasa];
 
@@ -204,29 +203,27 @@ export function KartuNode() {
           </div>
         </dl>
 
-        {!modeVps && (
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-1.5">
-            <span className="block text-xs text-slate-500 dark:text-slate-400">
-              {t.node.folderData}
+        <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-1.5">
+          <span className="block text-xs text-slate-500 dark:text-slate-400">
+            {t.node.folderData}
+          </span>
+          <div className="flex items-center justify-between gap-2">
+            <span
+              title={node.folderData}
+              className="font-mono text-xs text-slate-700 dark:text-slate-300 truncate min-w-0"
+            >
+              {node.folderData || '-'}
             </span>
-            <div className="flex items-center justify-between gap-2">
-              <span
-                title={node.folderData}
-                className="font-mono text-xs text-slate-700 dark:text-slate-300 truncate min-w-0"
-              >
-                {node.folderData || '-'}
-              </span>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => void bukaFolderData()}
-              >
-                <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t.node.bukaFolder}</span>
-              </Button>
-            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => void bukaFolderData()}
+            >
+              <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t.node.bukaFolder}</span>
+            </Button>
           </div>
-        )}
+        </div>
 
         {node.pesanGalat && (
           <ErrorBox
@@ -238,7 +235,7 @@ export function KartuNode() {
       </div>
 
       <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800/80">
-        {modeVps ? t.node.bantuanVps : t.node.bantuan}
+        {t.node.bantuan}
       </p>
     </Card>
   );

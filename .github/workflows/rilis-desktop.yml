@@ -1,4 +1,4 @@
-# Aplikasi Zevrigo Node — mode desktop (Windows, Linux). Build dan uji di Linux (AppImage) dan Windows (installer
+# Aplikasi Zevrigo Node Testnet — mode desktop (Windows, Linux). Build dan uji di Linux (AppImage) dan Windows (installer
 # NSIS). Jalan saat main berubah atau workflow ini diubah (build dan uji saja, artefak untuk dicoba), manual
 # (workflow_dispatch: artefak), atau saat pencipta mem-push tag `zevrigo-node-desktop-gui` (dipisah dari
 # zevrigo-regtest/app 30 Nov 2026, Q225/Q227; dulu tag zevrigo-regtest-gui): build, uji, lalu rilis DRAF berisi
@@ -6,7 +6,7 @@
 # Sidecar zevrigo-node dan zevrigo-miner dibangun dari repo inti pada ZEVRIGO_CORE_REF, lalu ditaruh di
 # src-tauri/binaries/<nama>-<target triple> untuk Tauri `externalBin`.
 
-name: Aplikasi Zevrigo Node (desktop)
+name: Aplikasi Zevrigo Node Testnet (desktop)
 
 on:
   push:

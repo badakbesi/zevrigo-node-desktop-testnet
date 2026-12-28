@@ -17,8 +17,8 @@ serde = { version = "1.0.229", default-features = false, features = ["std", "der
 serde_json = { version = "1.0.154", default-features = false, features = ["std"] }
 # Runtime kecil untuk klien RPC di utas pemantau (pengganti MOD-12 Cli, yang membawa rpassword).
 tokio = { version = "1.54.1", default-features = false, features = ["rt"] }
-# Crate inti dari repo `zevrigo` folder sebelah (zevrigo_lab/zevrigo/crates/...); repo ini (zevrigo-node-desktop)
-# ada di tingkat yang sama dengan `zevrigo-regtest` di zevrigo_lab, jadi dua tingkat ke atas dari sini.
+# Crate inti dari repo `zevrigo` folder sebelah (zevrigo_lab/zevrigo-testnet/zevrigo/crates/...);
+# repo ini (zevrigo-node-desktop-testnet) ada di tingkat yang sama dengan `zevrigo` di zevrigo-testnet.
 zevrigo-primitives = { path = "../../zevrigo/crates/primitives" }
 # Tinggi chain node lokal dan gerbang RPC publik (MOD-08, termasuk HTTPS).
 zevrigo-rpc = { path = "../../zevrigo/crates/rpc" }
