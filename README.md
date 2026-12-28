@@ -12,9 +12,9 @@ di `zevrigo/apps/node/src/daemon/mod.rs` (`default_p2p_port`, `TESTNET_SEEDS`).
 | Identifier | `com.zevrigo.node.testnet` |
 | Nama tampil | Zevrigo Node Testnet |
 | RPC lokal | `127.0.0.1:18801` |
-| Gerbang RPC publik | `testnet-gerbang-rpc.zevrigo.online` (route tunnel **belum dipasang**, lihat `zevrigo_lab/testnet/zevrigo-testnet/README.md`) |
-| Explorer | `testnet-explorer.zevrigo.online` (route tunnel **belum dipasang**) |
-| Status | Kode siap, **belum bisa dipakai sungguhan** sampai layanan publik testnet (explorer/gerbang-RPC) hidup |
+| Gerbang RPC publik | `testnet-gerbang-rpc.zevrigo.online` (route tunnel dipasang 8 Des 2026, lihat `zevrigo-node-testnet/compose.yaml`) |
+| Explorer | `testnet-explorer.zevrigo.online` (route tunnel dipasang 8 Des 2026) |
+| Status | Kode siap; layanan publik testnet sudah aktif. CI rilis memakai commit inti `bc6c0d8` (sama dengan wallet-testnet, Q325a) |
 
 `tests.rs` disesuaikan penuh (alamat HRP `tzvrg`, port 18800/18801, assert URL testnet).
 

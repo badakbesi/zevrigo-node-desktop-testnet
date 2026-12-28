@@ -37,8 +37,8 @@ use zevrigo_wallet_core::{AddressError, decode_address};
 
 /// RPC node lokal (bawaan testnet node dan miner, port 18801 -- lihat default_rpc_port di node inti).
 pub(crate) const RPC_LOKAL: &str = "http://127.0.0.1:18801";
-/// Gerbang RPC publik testnet (tinggi jaringan). CATATAN STATUS: route tunnel testnet-gerbang-rpc BELUM dipasang
-/// per RENCANA_TESTNET.md (1 Des 2026) -- lihat zevrigo_lab/testnet/zevrigo-testnet/README.md.
+/// Gerbang RPC publik testnet (tinggi jaringan); route tunnel dipasang 8 Des 2026 -- lihat
+/// zevrigo_lab/zevrigo-testnet/zevrigo-node-testnet/compose.yaml.
 pub(crate) const RPC_PUBLIK: &str = "https://testnet-gerbang-rpc.zevrigo.online";
 /// Baris log paling banyak yang disimpan.
 pub(crate) const MAKS_LOG: usize = 500;

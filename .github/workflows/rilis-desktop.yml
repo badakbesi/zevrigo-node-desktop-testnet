@@ -22,7 +22,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ZEVRIGO_CORE_REF: 661781aa0d816f8c0e24194e6eabebd61dbde22e
+  # Diselaraskan dengan wallet-testnet (Q325a): commit inti testnet terbaru, mencakup perbaikan miner Q315.
+  ZEVRIGO_CORE_REF: bc6c0d807ca895295a9deaa179c3daada37ef7a0
   CARGO_TERM_COLOR: never
   CI: "true"
 
@@ -92,9 +93,9 @@ jobs:
           npm run tauri -- build --bundles appimage -- --locked
           V=$(python3 -c 'import json; print(json.load(open("src-tauri/tauri.conf.json"))["version"])')
           A=$(ls src-tauri/target/release/bundle/appimage/*.AppImage | head -n 1)
-          mkdir -p ../rilis && cp "$A" "../rilis/zevrigo-node-desktop-$V-x86_64.AppImage"
+          mkdir -p ../rilis && cp "$A" "../rilis/zevrigo-node-desktop-testnet-$V-x86_64.AppImage"
           cd ../rilis && chmod +x ./*.AppImage
-          ./zevrigo-node-desktop-$V-x86_64.AppImage --appimage-extract > /dev/null
+          ./zevrigo-node-desktop-testnet-$V-x86_64.AppImage --appimage-extract > /dev/null
           ls squashfs-root/usr/bin
           for b in zevrigo-node zevrigo-miner zevrigo-node-desktop; do [ -x "squashfs-root/usr/bin/$b" ] || { echo "AppImage tanpa $b"; exit 1; }; done
           squashfs-root/usr/bin/zevrigo-node --version
@@ -185,7 +186,7 @@ jobs:
           $exe = Get-ChildItem -Path src-tauri/target/release/bundle/nsis -Filter '*-setup.exe' | Select-Object -First 1
           if (-not $exe) { Write-Error 'installer tidak ditemukan'; exit 1 }
           New-Item -ItemType Directory -Force -Path ../rilis | Out-Null
-          $nama = "zevrigo-node-desktop-$v-x64-setup.exe"
+          $nama = "zevrigo-node-desktop-testnet-$v-x64-setup.exe"
           Copy-Item $exe.FullName (Join-Path ../rilis $nama)
           $sha = (Get-FileHash -Algorithm SHA256 (Join-Path ../rilis $nama)).Hash.ToLower()
           "$sha  $nama" | Out-File -Encoding ascii -NoNewline ../rilis/SHA256SUMS-windows.txt
@@ -224,7 +225,7 @@ jobs:
           set -euo pipefail
           V=$(python3 -c 'import json; print(json.load(open("src-tauri/tauri.conf.json"))["version"])')
           cd rilis
-          W="zevrigo-node-desktop-$V-x64-setup.exe"; L="zevrigo-node-desktop-$V-x86_64.AppImage"
+          W="zevrigo-node-desktop-testnet-$V-x64-setup.exe"; L="zevrigo-node-desktop-testnet-$V-x86_64.AppImage"
           [ -f "$W" ] && [ -f "$L" ] || { ls -l; echo "berkas tidak lengkap"; exit 1; }
           sha256sum "$W" "$L" > SHA256SUMS.txt
           cat SHA256SUMS.txt
@@ -247,5 +248,5 @@ jobs:
             echo "rilis $GITHUB_REF_NAME sudah ada; tidak ditimpa"; exit 1
           fi
           gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --draft --prerelease --verify-tag \
-            --title "Zevrigo Node ${{ steps.berkas.outputs.versi }} (desktop)" --notes-file rilis/catatan.md \
+            --title "Zevrigo Node Testnet ${{ steps.berkas.outputs.versi }}" --notes-file rilis/catatan.md \
             "rilis/${{ steps.berkas.outputs.windows }}" "rilis/${{ steps.berkas.outputs.linux }}" rilis/SHA256SUMS.txt
