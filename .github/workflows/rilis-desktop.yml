@@ -86,6 +86,15 @@ jobs:
           bash scripts/check-forbidden.sh
           (cd src-tauri && cargo fmt -- --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked)
 
+      - name: Ikon testnet B (rose + pita TESTNET)
+        working-directory: zevrigo-node-desktop
+        run: |
+          set -euo pipefail
+          ICO=$(sha256sum src-tauri/icons/icon.ico | cut -d' ' -f1)
+          PNG=$(sha256sum src-tauri/icons/icon.png | cut -d' ' -f1)
+          [ "$ICO" = "00b99276fdae47422316a2f0b0c30b5835ffb5ee3650b742f3262634c77f29e2" ] || { echo "ikon.ico bukan ikon testnet B"; exit 1; }
+          [ "$PNG" = "86ab136376c7ed9dfadb7285c3c978f119bcbf7f3af1f8e7c0bd83e78bac101c" ] || { echo "icon.png bukan ikon testnet B"; exit 1; }
+
       - name: AppImage
         working-directory: zevrigo-node-desktop
         run: |
@@ -172,6 +181,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
           cargo test --locked
           if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Ikon testnet B (rose + pita TESTNET)
+        working-directory: zevrigo-node-desktop
+        run: |
+          $ico = (Get-FileHash -Algorithm SHA256 src-tauri/icons/icon.ico).Hash.ToLower()
+          $png = (Get-FileHash -Algorithm SHA256 src-tauri/icons/icon.png).Hash.ToLower()
+          if ($ico -ne '00b99276fdae47422316a2f0b0c30b5835ffb5ee3650b742f3262634c77f29e2') { Write-Error 'ikon.ico bukan ikon testnet B'; exit 1 }
+          if ($png -ne '86ab136376c7ed9dfadb7285c3c978f119bcbf7f3af1f8e7c0bd83e78bac101c') { Write-Error 'icon.png bukan ikon testnet B'; exit 1 }
 
       - name: Installer NSIS
         working-directory: zevrigo-node-desktop
