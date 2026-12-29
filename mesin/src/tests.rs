@@ -6,9 +6,9 @@ use zevrigo_primitives::{Network, OutputKind};
 use zevrigo_wallet_core::encode_address;
 
 use super::{
-    BarisLog, JEDA_SAH, MAKS_LOG, Mesin, PenampungLog, Pengaturan, argumen_node, bersihkan_baris,
-    blok_dari_baris, periksa_alamat, rekan_dari_baris, status_node, tautan_resmi, tingkat_baris,
-    urai_publik,
+    BarisLog, JEDA_SAH, MAKS_LOG, Mesin, PenampungLog, Pengaturan, argumen_miner, argumen_node,
+    bersihkan_baris, blok_dari_baris, periksa_alamat, rekan_dari_baris, status_node, tautan_resmi,
+    tingkat_baris, urai_publik,
 };
 
 // Dipisah 1 Des 2026 malam: varian TESTNET (mesin/src/lib.rs terkunci ke Network::Testnet, port 18801, domain
@@ -146,6 +146,28 @@ fn node_status_follows_observations() {
     );
     assert_eq!(status_node(false, true, false, None, None, 0), "menyambung");
     assert_eq!(status_node(false, false, true, None, None, 0), "galat");
+}
+
+#[test]
+fn miner_arguments_target_testnet_local_rpc() {
+    let args: Vec<String> = argumen_miner(&"5a".repeat(32), 0)
+        .into_iter()
+        .map(|a| a.into_string().unwrap())
+        .collect();
+    assert_eq!(
+        args,
+        [
+            "--testnet",
+            "--rpc-url",
+            "http://127.0.0.1:18801",
+            "--payout",
+            &"5a".repeat(32),
+            "--payout-kind",
+            "0",
+            "--blocks",
+            "1"
+        ]
+    );
 }
 
 #[test]

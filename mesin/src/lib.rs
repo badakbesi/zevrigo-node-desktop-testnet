@@ -316,6 +316,22 @@ pub fn argumen_node(folder: &Path, publik: Option<&str>) -> Vec<OsString> {
     argumen
 }
 
+/// Argumen `zevrigo-miner` untuk satu putaran penambangan testnet. `--testnet` dan `--rpc-url` wajib diisi:
+/// bawaan CLI miner adalah regtest (`http://127.0.0.1:28801`), bukan node testnet di `RPC_LOKAL`.
+pub(crate) fn argumen_miner(payload: &str, jenis: u8) -> Vec<OsString> {
+    vec![
+        "--testnet".into(),
+        "--rpc-url".into(),
+        RPC_LOKAL.into(),
+        "--payout".into(),
+        payload.into(),
+        "--payout-kind".into(),
+        jenis.to_string().into(),
+        "--blocks".into(),
+        "1".into(),
+    ]
+}
+
 /// `true` bila `url` adalah tautan resmi yang boleh dibuka aplikasi di browser sistem.
 pub fn tautan_resmi(url: &str) -> bool {
     url == "https://zevrigo.online/"
@@ -851,12 +867,7 @@ impl Mesin {
                 t.sisa = None;
             }
             match perintah(&self.bin_miner)
-                .arg("--payout")
-                .arg(payload)
-                .arg("--payout-kind")
-                .arg(jenis.to_string())
-                .arg("--blocks")
-                .arg("1")
+                .args(argumen_miner(payload, jenis))
                 .stdin(Stdio::null())
                 .stdout(Stdio::piped())
                 .stderr(Stdio::piped())
